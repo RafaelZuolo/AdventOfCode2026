@@ -1,7 +1,7 @@
 ﻿using AdventOfCode2026;
 using AdventOfCode2026.Days;
 
-Dictionary<int, IDay> DayByNumber = new Dictionary<int, IDay>
+var DayByNumber = new Dictionary<int, IDay>
 {
     { 01, new Day01() },
     { 02, new Day02() },
