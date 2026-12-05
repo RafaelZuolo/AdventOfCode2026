@@ -41,7 +41,6 @@ public class Day03 : IDay
     public string SolvePart2(string input)
     {
         const char Tree = '#';
-        const char Soil = '.';
         var treeGrid = input.ParseAsCharMatrix();
         var X = treeGrid.Length;
         var Y = treeGrid[0].Length;

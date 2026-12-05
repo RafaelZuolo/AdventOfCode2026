@@ -21,7 +21,7 @@ var DebugDay = DayByNumber.Last().Key;
 const string InputFolder = "Inputs";
 
 var projectPath = Directory.GetCurrentDirectory();
-var currentDay = args.Contains("-parent") ? int.Parse(args[Array.IndexOf(args, "-parent") + 1]) : DebugDay;
+var currentDay = args.Contains("-day") ? int.Parse(args[Array.IndexOf(args, "-day") + 1]) : DebugDay;
 var onlyPart1 = args.Contains("-p1");
 var onlyPart2 = !onlyPart1 && args.Contains("-p2");
 Console.WriteLine();
