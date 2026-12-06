@@ -17,7 +17,7 @@ var DayByNumber = new Dictionary<int, IDay>
     { 12, new Day12() },
 };
 
-var DebugDay = DayByNumber.Last().Key;
+var DebugDay = 6;
 const string InputFolder = "Inputs";
 
 var projectPath = Directory.GetCurrentDirectory();
