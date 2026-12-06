@@ -1,4 +1,5 @@
-﻿using FluentAssertions;
+﻿using AdventOfCode2026.Days;
+using FluentAssertions;
 using Xunit;
 
 namespace AdventOfCode2026Tests;

@@ -1,4 +1,4 @@
-﻿using AdventOfCode2026;
+﻿namespace AdventOfCode2026.Days;
 
 public class Day05 : IDay
 {
