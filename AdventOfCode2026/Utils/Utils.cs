@@ -1,23 +1,75 @@
-﻿namespace AdventOfCode2024;
+﻿using System.Text;
+
+namespace AdventOfCode2026.Utils;
 
 public static class Utils
 {
     public static void PrintMatrix<T>(this T[][] matrix)
     {
         Console.WriteLine("------------------------------");
-        for (int i = 0; i < matrix.Length; i++)
+        for (var i = 0; i < matrix.Length; i++)
         {
             Console.WriteLine();
-            for (int j = 0; j < matrix[i].Length; j++)
+            for (var j = 0; j < matrix[i].Length; j++)
             {
                 Console.Write(matrix[i][j]);
             }
         }
     }
+    public static string MatrixToString<T>(this T[][] matrix)
+    {
+        var builder = new StringBuilder();
+        for (var i = 0; i < matrix.Length; i++)
+        {
+            builder.Append(Environment.NewLine);
+            for (var j = 0; j < matrix[i].Length; j++)
+            {
+                builder.Append(matrix[i][j]);
+            }
+        }
+
+        return builder.ToString();
+    }
 
     public static bool IsOutOfBounds<T>(this T[][] matrix, int i, int j)
     {
         return i < 0 || i >= matrix.Length || j < 0 || j >= matrix[i].Length;
+    }
+
+    public static U[][] SelectMatrix<T, U>(this T[][] matrix, Func<T, U> selector)
+    {
+        var destination = new U[matrix.Length][];
+
+        for (var i = 0; i < matrix.Length; i++)
+        {
+            destination[i] = new U[matrix[i].Length];
+        }
+
+        for (var i = 0; i < matrix.Length; i++)
+        {
+            for (var j = 0; j < matrix[i].Length; j++)
+            {
+                destination[i][j] = selector(matrix[i][j]);
+            }
+        }
+
+        return destination;
+    }
+
+    public static T? PopFirst<T>(this LinkedList<T> linkedList)
+    {
+        var first = linkedList.First!.Value;
+        linkedList.RemoveFirst();
+
+        return first;
+    }
+
+    public static T? PopLast<T>(this LinkedList<T> linkedList)
+    {
+        var first = linkedList.Last!.Value;
+        linkedList.RemoveLast();
+
+        return first;
     }
 
     public static IDictionary<Vertex, long> Dijkstra(this ISet<Vertex> vertices, Vertex start, Vertex end)
@@ -126,10 +178,6 @@ public static class Utils
         }
     }
 }
-
-
-
-
 
 public class Vertex(int I = 0, int J = 0, Direction Direction = Direction.Irrelevant, string name = "") : IEquatable<Vertex>
 {
