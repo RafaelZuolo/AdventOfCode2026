@@ -99,8 +99,6 @@ public class Day07 : IDay
         instructions.AddRange(input.ParseLines().Where(Instruction.IsRelative).Select(l => Instruction.CreateFromLine(l, instructionByLabel)).ToList());
         instructions.AddRange(input.ParseLines().Where(Instruction.IsBetween).Select(l => Instruction.CreateFromLine(l, instructionByLabel)).ToList());
 
-        var positions = instructions.Select(i => i.GetPosition(instructionByLabel));
-
-        return string.Join(Environment.NewLine, positions);
+        return instructionByLabel["X"].GetPosition(instructionByLabel).ToString();
     }
 }
